@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Zoo Adventure — Interactive Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jungle-dark:#153F30;
+    --jungle-mid:#2D6A4F;
+    --leaf:#52B788;
+    --leaf-light:#D8F3DC;
+    --sun:#FFC300;
+    --coral:#FF6B35;
+    --sky:#4CC9F0;
+    --cream:#FFFCF4;
+    --paper:#FFFFFF;
+    --ink:#153F30;
+    --line:#CFE8D8;
+    --shadow: 0 10px 24px -12px rgba(21,63,48,0.35);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand',sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, #EAF7EE 0%, transparent 45%),
+      radial-gradient(circle at 90% 10%, #FFF3D6 0%, transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    padding:18px 12px 60px;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0;}
+
+  /* ===== Header ===== */
+  .top-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .sound-toggle{
+    display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);
+    padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.85rem;box-shadow:var(--shadow);
+    user-select:none;
+  }
+  .sound-toggle .dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);}
+  .sound-toggle.off .dot{background:#ccc;}
+  .cert-btn{
+    background:var(--sun);border:none;padding:10px 18px;border-radius:999px;font-family:'Baloo 2';
+    font-weight:700;font-size:.9rem;color:var(--jungle-dark);cursor:pointer;box-shadow:var(--shadow);
+  }
+
+  .hero{
+    background:linear-gradient(135deg, var(--jungle-mid), var(--jungle-dark));
+    border-radius:28px;padding:26px 24px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero::before{
+    content:"🌿🦜🐒🌴🐯🌿";
+    position:absolute;top:-10px;right:-6px;font-size:2.4rem;opacity:.18;letter-spacing:6px;
+    transform:rotate(6deg);
+  }
+  .hero-title{font-size:2.4rem;line-height:1;letter-spacing:.5px;}
+  .hero-title span{color:var(--sun);}
+  .hero-sub{font-family:'Quicksand';font-weight:600;opacity:.9;margin-top:6px;font-size:1rem;}
+
+  .id-card{
+    margin-top:16px;background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);
+    border-radius:16px;padding:14px 16px;display:flex;gap:20px;flex-wrap:wrap;
+  }
+  .id-card label{font-weight:700;font-size:.85rem;display:block;margin-bottom:4px;opacity:.9;}
+  .id-card input{
+    background:rgba(255,255,255,.9);border:none;border-radius:8px;padding:7px 10px;font-family:'Quicksand';
+    font-weight:600;color:var(--ink);min-width:160px;
+  }
+
+  /* ===== Progress trail ===== */
+  .trail-wrap{margin:18px 0 8px;background:var(--paper);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);}
+  .trail-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+  .trail-head h3{font-size:1.05rem;color:var(--jungle-dark);}
+  .trail-count{font-weight:700;color:var(--coral);font-family:'Baloo 2';}
+  .trail{position:relative;height:56px;}
+  .trail svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+  .trail-stops{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:space-between;align-items:center;}
+  .stop{
+    width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:1rem;transition:.25s;flex-shrink:0;
+  }
+  .stop.done{background:var(--sun);border-color:#E0A800;transform:scale(1.12);box-shadow:0 4px 10px rgba(255,195,0,.5);}
+
+  /* ===== Section cards ===== */
+  .section{
+    background:var(--paper);border-radius:22px;padding:20px 20px 22px;margin-top:18px;
+    border:2px solid var(--line);box-shadow:var(--shadow);position:relative;
+  }
+  .section.done-glow{border-color:var(--leaf);}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .sec-num{
+    width:36px;height:36px;border-radius:50%;background:var(--jungle-mid);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:700;flex-shrink:0;
+  }
+  .sec-head h2{font-size:1.3rem;color:var(--jungle-dark);}
+  .badge{
+    font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;font-family:'Quicksand';
+    text-transform:uppercase;letter-spacing:.4px;
+  }
+  .badge.support{background:#E7F5EC;color:var(--jungle-mid);}
+  .badge.core{background:#FFF1D6;color:#9A6A00;}
+  .badge.challenge{background:#FFE1D6;color:#B8390E;}
+  .sec-star{margin-left:auto;font-size:1.3rem;opacity:.25;transition:.3s;}
+  .sec-star.earned{opacity:1;transform:scale(1.2);}
+  .instr{color:#4C6E5D;font-size:.92rem;margin:2px 0 14px;}
+
+  .check-btn{
+    background:var(--jungle-mid);color:#fff;border:none;padding:9px 20px;border-radius:999px;
+    font-family:'Baloo 2';font-weight:700;font-size:.88rem;cursor:pointer;margin-top:12px;
+  }
+  .check-btn:hover{background:var(--jungle-dark);}
+  .reset-btn{
+    background:transparent;color:var(--jungle-mid);border:2px solid var(--line);padding:7px 16px;
+    border-radius:999px;font-family:'Quicksand';font-weight:700;font-size:.82rem;cursor:pointer;margin-left:8px;
+  }
+  .feedback{margin-top:10px;font-weight:700;font-size:.9rem;min-height:1.2em;}
+  .feedback.good{color:var(--jungle-mid);}
+  .feedback.bad{color:var(--coral);}
+
+  /* Section 1: find & circle */
+  .find-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;}
+  .find-item{
+    aspect-ratio:1;border-radius:16px;background:var(--leaf-light);display:flex;align-items:center;justify-content:center;
+    font-size:2rem;cursor:pointer;border:3px solid transparent;position:relative;
+  }
+  .find-item.circled{border-color:var(--coral);background:#FFE9DC;}
+  .find-item.circled::after{content:"✓";position:absolute;top:2px;right:6px;font-size:.9rem;color:var(--coral);font-weight:900;}
+
+  /* Section 2: match */
+  .match-wrap{display:flex;justify-content:space-between;gap:30px;position:relative;}
+  .match-col{display:flex;flex-direction:column;gap:12px;width:44%;z-index:2;}
+  .match-item{
+    background:var(--leaf-light);border:3px solid transparent;border-radius:14px;padding:10px 14px;
+    display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-family:'Baloo 2';font-size:.95rem;
+  }
+  .match-item.selected{border-color:var(--sky);background:#DFF6FC;}
+  .match-item.matched{border-color:var(--leaf);background:#D8F3DC;opacity:.85;cursor:default;}
+  .match-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+
+  /* Section 3 table */
+  table.tick-table{width:100%;border-collapse:collapse;margin-top:6px;font-family:'Quicksand';}
+  table.tick-table th{background:var(--jungle-mid);color:#fff;padding:8px;font-size:.82rem;border-radius:8px 8px 0 0;}
+  table.tick-table td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center;font-weight:600;}
+  table.tick-table td:first-child{text-align:left;font-family:'Baloo 2';}
+  .tt-check{width:22px;height:22px;cursor:pointer;accent-color:var(--jungle-mid);}
+
+  /* Section 4 choose */
+  .choose-item{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;}
+  .choose-q{font-weight:700;min-width:190px;}
+  .pill-group{display:flex;gap:8px;}
+  .pill{
+    border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;
+    font-weight:700;font-size:.85rem;font-family:'Quicksand';
+  }
+  .pill.sel{background:var(--sky);border-color:#1E9AB8;color:#04424E;}
+
+  /* Section 5 ask/answer */
+  .ask-item{border-bottom:1px dashed var(--line);padding:12px 0;}
+  .ask-q{font-weight:700;margin-bottom:8px;}
+  .ask-opts label{display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-weight:600;cursor:pointer;}
+
+  /* Section 6 */
+  .read-btn{
+    background:var(--sky);border:none;color:#04424E;padding:8px 16px;border-radius:999px;font-weight:700;
+    cursor:pointer;font-family:'Baloo 2';margin-bottom:12px;display:inline-flex;gap:6px;align-items:center;
+  }
+  .passage{background:#F3FBF6;border-radius:14px;padding:14px 16px;font-weight:600;line-height:1.7;margin-bottom:14px;}
+  table.tf-table{width:100%;border-collapse:collapse;}
+  table.tf-table td{padding:7px 4px;border-bottom:1px solid var(--line);font-weight:600;}
+  table.tf-table td.tf-cell{text-align:center;width:60px;}
+
+  /* Section 7 sentence builder */
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:40px;}
+  .chip{
+    background:var(--sun);border:none;padding:7px 14px;border-radius:10px;font-family:'Baloo 2';
+    font-weight:700;cursor:pointer;font-size:.88rem;color:var(--jungle-dark);
+  }
+  .chip:disabled{opacity:.3;cursor:default;}
+  .answer-strip{
+    min-height:44px;background:#F3FBF6;border:2px dashed var(--leaf);border-radius:12px;padding:8px 10px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;
+  }
+  .answer-strip .chip{background:var(--leaf);color:#fff;}
+
+  /* Section 8 */
+  .fix-item{margin-bottom:16px;}
+  .fix-wrong{color:#B8390E;font-weight:700;margin-bottom:6px;text-decoration:line-through wavy;}
+  .fix-input{
+    width:100%;padding:9px 12px;border-radius:10px;border:2px solid var(--line);font-family:'Quicksand';
+    font-weight:600;font-size:.95rem;
+  }
+  .fix-input.correct{border-color:var(--jungle-mid);background:#F3FBF6;}
+  .fix-input.wrong{border-color:var(--coral);background:#FFF2ED;}
+  .hint-btn{background:none;border:none;color:var(--jungle-mid);text-decoration:underline;font-weight:700;cursor:pointer;font-size:.82rem;margin-top:4px;}
+
+  /* Section 9 tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .tab-btn{
+    border:2px solid var(--line);background:#fff;padding:7px 16px;border-radius:999px;font-weight:700;
+    cursor:pointer;font-family:'Baloo 2';font-size:.85rem;
+  }
+  .tab-btn.active{background:var(--jungle-mid);color:#fff;border-color:var(--jungle-mid);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .frame-line{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:700;flex-wrap:wrap;}
+  .frame-line input, select.frame-select{
+    border:none;border-bottom:2px solid var(--jungle-mid);padding:5px 6px;font-family:'Quicksand';
+    font-weight:600;font-size:.92rem;flex:1;min-width:120px;background:transparent;
+  }
+  textarea.write-box{
+    width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:'Quicksand';
+    font-weight:600;font-size:.92rem;resize:vertical;min-height:70px;
+  }
+  .word-count{font-size:.78rem;color:#4C6E5D;margin-top:4px;font-weight:700;}
+
+  /* Section 10 draw */
+  .draw-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;}
+  .swatch{width:26px;height:26px;border-radius:50%;cursor:pointer;border:3px solid transparent;}
+  .swatch.active{border-color:var(--jungle-dark);}
+  canvas#drawPad{
+    width:100%;height:280px;background:#fff;border:3px dashed var(--leaf);border-radius:16px;touch-action:none;cursor:crosshair;
+  }
+  .write-line{
+    width:100%;border:none;border-bottom:2px solid var(--jungle-mid);padding:8px 4px;font-family:'Quicksand';
+    font-weight:600;font-size:.92rem;margin-bottom:10px;background:transparent;
+  }
+
+  /* Word search */
+  .ws-wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .ws-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:420px;width:100%;user-select:none;}
+  .ws-cell{
+    aspect-ratio:1;background:#F3FBF6;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:700;font-size:.8rem;cursor:pointer;border:2px solid transparent;
+  }
+  .ws-cell.sel{background:var(--sky);}
+  .ws-cell.found{background:var(--leaf);color:#fff;}
+  .ws-words{display:flex;flex-direction:column;gap:8px;}
+  .ws-words li{list-style:none;font-weight:700;font-family:'Baloo 2';color:#4C6E5D;}
+  .ws-words li.found{color:var(--jungle-mid);text-decoration:line-through;}
+
+  /* Certificate modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(21,63,48,.55);display:none;align-items:center;justify-content:center;
+    padding:20px;z-index:50;
+  }
+  .modal-overlay.open{display:flex;}
+  .certificate{
+    background:#FFFDF3;max-width:560px;width:100%;border-radius:20px;padding:34px 30px;text-align:center;
+    border:10px solid var(--sun);position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35);
+  }
+  .certificate h2{font-family:'Baloo 2';color:var(--jungle-dark);font-size:1.6rem;margin-bottom:2px;}
+  .certificate .sub{color:#4C6E5D;font-weight:700;font-size:.85rem;margin-bottom:18px;}
+  .cert-name{font-family:'Baloo 2';font-size:1.7rem;color:var(--coral);border-bottom:3px dotted var(--sun);display:inline-block;padding:4px 20px;margin:10px 0;}
+  .cert-tier{font-weight:700;color:var(--jungle-mid);margin:14px 0 6px;font-size:1.05rem;}
+  .cert-stars{font-size:1.1rem;letter-spacing:3px;color:var(--sun);}
+  .cert-actions{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .modal-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#4C6E5D;}
+
+  .footer-note{text-align:center;color:#7A9686;font-size:.78rem;margin-top:30px;font-weight:600;}
+
+  @media print{
+    body *{visibility:hidden;}
+    .certificate, .certificate *{visibility:visible;}
+    .certificate{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:none;}
+    .modal-overlay{position:fixed;background:none;}
+    .modal-close, .cert-actions{display:none;}
+  }
+  @media (max-width:640px){
+    .hero-title{font-size:1.7rem;}
+    .match-wrap{gap:14px;}
+    .match-col{width:47%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-toolbar">
+    <div class="sound-toggle" id="soundToggle"><span class="dot"></span><span id="soundLabel">Sound ON</span></div>
+    <button class="cert-btn" id="openCertBtn">🏆 Certificate</button>
+  </div>
+
+  <div class="hero">
+    <h1 class="hero-title">The Zoo <span>Adventure</span></h1>
+    <p class="hero-sub">Let's learn about animals and what they like! 🐒🦓🦜</p>
+    <div class="id-card">
+      <div><label>Name</label><input type="text" id="studentName" placeholder="Your name"></div>
+      <div><label>Class</label><input type="text" id="studentClass" placeholder="Class"></div>
+      <div><label>Date</label><input type="text" id="studentDate" placeholder="dd/mm/yyyy"></div>
+    </div>
+  </div>
+
+  <div class="trail-wrap">
+    <div class="trail-head"><h3>🌿 My Progress</h3><span class="trail-count"><span id="starCount">0</span> / 10 stars</span></div>
+    <div class="trail">
+      <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,10 Q10,0 20,10 T40,10 T60,10 T80,10 T100,10" fill="none" stroke="#CFE8D8" stroke-width="2"/></svg>
+      <div class="trail-stops" id="trailStops"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="section" id="sec1">
+    <div class="sec-head"><div class="sec-num">1</div><h2>Find and Circle</h2><span class="badge support">Support</span><span class="sec-star" id="star1">⭐</span></div>
+    <p class="instr">Tap the zoo animals to circle them. Leave the other things alone!</p>
+    <div class="find-grid" id="findGrid"></div>
+    <button class="check-btn" onclick="checkFind()">Check my circles</button>
+    <div class="feedback" id="fb1"></div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="sec2">
+    <div class="sec-head"><div class="sec-num">2</div><h2>Match the Animal to Its Food</h2><span class="badge support">Support</span><span class="sec-star" id="star2">⭐</span></div>
+    <p class="instr">Tap an animal, then tap the food it likes to draw a line.</p>
+    <div class="match-wrap">
+      <svg class="match-svg" id="matchSvg"></svg>
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+    <button class="reset-btn" onclick="resetMatch()">Reset lines</button>
+    <div class="feedback" id="fb2"></div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section" id="sec3">
+    <div class="sec-head"><div class="sec-num">3</div><h2>Likes or Doesn't Like?</h2><span class="badge core">Core</span><span class="sec-star" id="star3">⭐</span></div>
+    <p class="instr">Look at the picture next to each animal and tick the correct box.</p>
+    <table class="tick-table">
+      <thead><tr><th>Animal</th><th>Food</th><th>Likes 🙂</th><th>Doesn't like ☹️</th></tr></thead>
+      <tbody id="tickBody"></tbody>
+    </table>
+    <button class="check-btn" onclick="checkTick()">Check my answers</button>
+    <div class="feedback" id="fb3"></div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section" id="sec4">
+    <div class="sec-head"><div class="sec-num">4</div><h2>Choose</h2><span class="badge core">Core</span><span class="sec-star" id="star4">⭐</span></div>
+    <p class="instr">Tap the correct answer for each sentence.</p>
+    <div id="chooseList"></div>
+    <button class="check-btn" onclick="checkChoose()">Check my answers</button>
+    <div class="feedback" id="fb4"></div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="section" id="sec5">
+    <div class="sec-head"><div class="sec-num">5</div><h2>Ask and Answer</h2><span class="badge core">Core</span><span class="sec-star" id="star5">⭐</span></div>
+    <p class="instr">Look at the animal and food, then answer the question.</p>
+    <div id="askList"></div>
+    <button class="check-btn" onclick="checkAsk()">Check my answers</button>
+    <div class="feedback" id="fb5"></div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section" id="sec6">
+    <div class="sec-head"><div class="sec-num">6</div><h2>Read and Tick</h2><span class="badge core">Core</span><span class="sec-star" id="star6">⭐</span></div>
+    <p class="instr">Read about Croc the crocodile, then tick True or False.</p>
+    <button class="read-btn" onclick="readPassage()">🔊 Read Aloud</button>
+    <div class="passage" id="crocPassage">🐊 This is Croc. He likes meat and fish. He doesn't like bananas. He lives near the water.</div>
+    <table class="tf-table">
+      <thead><tr><td></td><td class="tf-cell">True</td><td class="tf-cell">False</td></tr></thead>
+      <tbody id="tfBody"></tbody>
+    </table>
+    <button class="check-btn" onclick="checkTF()">Check my answers</button>
+    <div class="feedback" id="fb6"></div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section class="section" id="sec7">
+    <div class="sec-head"><div class="sec-num">7</div><h2>Sentence Builder</h2><span class="badge core">Core</span><span class="sec-star" id="star7">⭐</span></div>
+    <p class="instr">Tap the words in the correct order to build each sentence.</p>
+    <div id="sentenceList"></div>
+    <button class="check-btn" onclick="checkSentences()">Check my sentences</button>
+    <div class="feedback" id="fb7"></div>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section class="section" id="sec8">
+    <div class="sec-head"><div class="sec-num">8</div><h2>Fix the Mistake</h2><span class="badge challenge">Challenge</span><span class="sec-star" id="star8">⭐</span></div>
+    <p class="instr">Find the mistake and write the correct sentence.</p>
+    <div id="fixList"></div>
+    <button class="check-btn" onclick="checkFix()">Check my sentences</button>
+    <div class="feedback" id="fb8"></div>
+  </section>
+
+  <!-- SECTION 9 -->
+  <section class="section" id="sec9">
+    <div class="sec-head"><div class="sec-num">9</div><h2>Writing Time</h2><span class="sec-star" id="star9">⭐</span></div>
+    <p class="instr">Choose your level, or try them all!</p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tabSupport" onclick="switchTab('tabSupport',this)">🟢 Support</button>
+      <button class="tab-btn" data-tab="tabCore" onclick="switchTab('tabCore',this)">🟡 Core</button>
+      <button class="tab-btn" data-tab="tabChallenge" onclick="switchTab('tabChallenge',this)">🔴 Challenge</button>
+    </div>
+    <div class="tab-panel active" id="tabSupport">
+      <p class="instr">Complete the sentences about your favourite zoo animal.</p>
+      <div class="frame-line">My animal is a <input type="text" id="w1" placeholder="tiger"></div>
+      <div class="frame-line">It likes <input type="text" id="w2" placeholder="meat"></div>
+      <div class="frame-line">It doesn't like <input type="text" id="w3" placeholder="carrots"></div>
+      <div class="frame-line">It is <input type="text" id="w4" placeholder="orange and black"></div>
+    </div>
+    <div class="tab-panel" id="tabCore">
+      <p class="instr">Write 4 sentences about your favourite zoo animal.</p>
+      <textarea class="write-box" id="wCore" placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ..." rows="5"></textarea>
+      <div class="word-count" id="coreCount">0 words</div>
+    </div>
+    <div class="tab-panel" id="tabChallenge">
+      <p class="instr">Write 6 or more sentences. Use: likes / doesn't like, where it lives, what it looks like, one extra fact!</p>
+      <textarea class="write-box" id="wChallenge" placeholder="Write your paragraph here..." rows="7"></textarea>
+      <div class="word-count" id="challengeCount">0 words</div>
+    </div>
+    <button class="check-btn" onclick="checkWriting()">I'm done writing</button>
+    <div class="feedback" id="fb9"></div>
+  </section>
+
+  <!-- SECTION 10 -->
+  <section class="section" id="sec10">
+    <div class="sec-head"><div class="sec-num">10</div><h2>Draw and Write</h2><span class="sec-star" id="star10">⭐</span></div>
+    <p class="instr">Draw your favourite zoo animal, then write 3 sentences about it.</p>
+    <div class="draw-toolbar">
+      <span class="swatch active" style="background:#153F30" data-color="#153F30" onclick="setColor(this)"></span>
+      <span class="swatch" style="background:#FF6B35" data-color="#FF6B35" onclick="setColor(this)"></span>
+      <span class="swatch" style="background:#FFC300" data-color="#FFC300" onclick="setColor(this)"></span>
+      <span class="swatch" style="background:#4CC9F0" data-color="#4CC9F0" onclick="setColor(this)"></span>
+      <span class="swatch" style="background:#52B788" data-color="#52B788" onclick="setColor(this)"></span>
+      <button class="reset-btn" onclick="clearCanvas()">Clear studio</button>
+    </div>
+    <canvas id="drawPad"></canvas>
+    <div style="margin-top:16px;">
+      <input class="write-line" id="d1" placeholder="1. My animal is a ...">
+      <input class="write-line" id="d2" placeholder="2. It likes ...">
+      <input class="write-line" id="d3" placeholder="3. It lives ...">
+    </div>
+    <button class="check-btn" onclick="checkDraw()">I'm done drawing</button>
+    <div class="feedback" id="fb10"></div>
+  </section>
+
+  <!-- BONUS: Word Search -->
+  <section class="section">
+    <div class="sec-head"><div class="sec-num">★</div><h2>Bonus: Word Search</h2><span class="badge support">Extra Fun</span></div>
+    <p class="instr">Tap the first and last letter of a hidden animal name to find it.</p>
+    <div class="ws-wrap">
+      <div class="ws-grid" id="wsGrid"></div>
+      <ul class="ws-words" id="wsWords"></ul>
+    </div>
+  </section>
+
+  <!-- SEND RESULTS -->
+  <section class="section" id="secSend">
+    <div class="sec-head"><div class="sec-num">📤</div><h2>Send My Results</h2><span class="badge core">Finish Up</span></div>
+    <p class="instr">Make sure your Name is filled in at the top. Then tap the button to send your stars to your teacher.</p>
+    <button class="check-btn" onclick="submitResults()">📤 Send my results to teacher</button>
+    <div class="feedback" id="fbSend"></div>
+  </section>
+
+  <p class="footer-note">🌴 Made for young explorers — have fun at The Zoo Adventure! 🌴</p>
+</div>
+
+<!-- Hidden Google Form submission -->
+<iframe name="hidden_iframe" id="gformFrame" style="display:none;"></iframe>
+<form id="gform" action="https://docs.google.com/forms/d/e/1FAIpQLSexYvIak0S-xDz_A_29V_1Q2lVUHHjMa4Br7abgUOv9M-8Ftw/formResponse" method="POST" target="hidden_iframe" style="display:none;">
+  <input type="text" name="entry.655658142" id="gf_name">
+  <input type="text" name="entry.1026874095" id="gf_class">
+  <input type="text" name="entry.797237873" id="gf_stars">
+  <input type="text" name="entry.381793767" id="gf_date">
+</form>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certOverlay">
+  <div class="certificate">
+    <button class="modal-close" onclick="closeCert()">✕</button>
+    <div style="font-size:2rem;">🏆🐘🏆</div>
+    <h2>Zoo Adventure Award</h2>
+    <div class="sub">OFFICIAL CERTIFICATE</div>
+    <div>This certifies that</div>
+    <div class="cert-name" id="certName">Future Zookeeper</div>
+    <div>has completed The Zoo Adventure worksheet</div>
+    <div class="cert-tier" id="certTier">Keep going to earn your badge!</div>
+    <div class="cert-stars" id="certStars">☆☆☆☆☆☆☆☆☆☆</div>
+    <div class="cert-actions">
+      <button class="check-btn" onclick="window.print()">🖨️ Print / Download</button>
+      <button class="reset-btn" onclick="closeCert()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= SOUND ================= */
+let soundOn = true;
+const soundToggle = document.getElementById('soundToggle');
+soundToggle.addEventListener('click', ()=>{
+  soundOn = !soundOn;
+  soundToggle.classList.toggle('off', !soundOn);
+  document.getElementById('soundLabel').textContent = soundOn ? 'Sound ON' : 'Sound OFF';
+});
+let audioCtx;
+function beep(good){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = good ? 880 : 220;
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+    o.stop(audioCtx.currentTime + 0.35);
+  }catch(e){}
+}
+function readPassage(){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(document.getElementById('crocPassage').textContent.replace('🐊',''));
+  u.rate = 0.9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+/* ================= PROGRESS TRAIL ================= */
+const stars = Array(10).fill(false);
+const trailStops = document.getElementById('trailStops');
+for(let i=0;i<10;i++){
+  const d = document.createElement('div');
+  d.className='stop'; d.id='trail'+i; d.textContent = i+1;
+  trailStops.appendChild(d);
+}
+function setStar(i, val){
+  if(stars[i-1] === val) return;
+  stars[i-1] = val;
+  document.getElementById('trail'+(i-1)).classList.toggle('done', val);
+  const s = document.getElementById('star'+i);
+  if(s) s.classList.toggle('earned', val);
+  const count = stars.filter(Boolean).length;
+  document.getElementById('starCount').textContent = count;
+  updateCertPreview();
+  if(val) beep(true);
+}
+function updateCertPreview(){
+  const count = stars.filter(Boolean).length;
+  const filled = '★'.repeat(count) + '☆'.repeat(10-count);
+  document.getElementById('certStars').textContent = filled;
+  let tier = 'Keep going to earn your badge!';
+  if(count>=9) tier = '🥇 Master Zookeeper';
+  else if(count>=5) tier = '🥈 Zoo Ranger';
+  else if(count>=1) tier = '🥉 Zoo Explorer';
+  document.getElementById('certTier').textContent = tier;
+}
+
+/* ================= DATA ================= */
+const ANIMALS = [
+  {id:'zebra', name:'Zebra', emoji:'🦓', food:'carrots'},
+  {id:'monkey', name:'Monkey', emoji:'🐒', food:'bananas'},
+  {id:'hippo', name:'Hippo', emoji:'🦛', food:'sandwiches'},
+  {id:'parrot', name:'Parrot', emoji:'🦜', food:'sausages'},
+  {id:'tiger', name:'Tiger', emoji:'🐯', food:'meat'},
+];
+const FOODS = {
+  carrots:{label:'Carrots', emoji:'🥕'},
+  bananas:{label:'Bananas', emoji:'🍌'},
+  sandwiches:{label:'Sandwiches', emoji:'🥪'},
+  sausages:{label:'Sausages', emoji:'🌭'},
+  meat:{label:'Meat / Chicken', emoji:'🍗'},
+};
+function animalById(id){ return ANIMALS.find(a=>a.id===id); }
+
+/* ================= SECTION 1: FIND & CIRCLE ================= */
+const findItems = [
+  {emoji:'🦓', animal:true},{emoji:'🪑', animal:false},{emoji:'🐒', animal:true},{emoji:'🦛', animal:true},
+  {emoji:'🦜', animal:true},{emoji:'🍎', animal:false},{emoji:'🐯', animal:true},{emoji:'🐍', animal:true},
+  {emoji:'🐟', animal:true},{emoji:'🐊', animal:true},{emoji:'🐻', animal:true},{emoji:'🥪', animal:false},
+  {emoji:'🥕', animal:false},{emoji:'✏️', animal:false},
+];
+const findGrid = document.getElementById('findGrid');
+findItems.forEach((it, i)=>{
+  const d = document.createElement('div');
+  d.className='find-item'; d.textContent=it.emoji; d.dataset.i=i;
+  d.onclick=()=>d.classList.toggle('circled');
+  findGrid.appendChild(d);
+});
+function checkFind(){
+  const kids = [...findGrid.children];
+  let correct = 0;
+  kids.forEach((d,i)=>{
+    const should = findItems[i].animal;
+    const is = d.classList.contains('circled');
+    if(should === is) correct++;
+  });
+  const fb = document.getElementById('fb1');
+  if(correct === findItems.length){
+    fb.textContent = '🎉 Perfect! You found every zoo animal.'; fb.className='feedback good';
+    setStar(1,true);
+  } else {
+    fb.textContent = `You got ${correct} / ${findItems.length}. Look again!`; fb.className='feedback bad';
+    beep(false);
+  }
+}
+
+/* ================= SECTION 2: MATCH ================= */
+const rightOrder = ['sandwiches','carrots','meat','bananas','sausages'];
+const matchLeft = document.getElementById('matchLeft');
+const matchRight = document.getElementById('matchRight');
+ANIMALS.forEach(a=>{
+  const d = document.createElement('div');
+  d.className='match-item'; d.dataset.id=a.id;
+  d.innerHTML = `${a.emoji} <span>${a.name}</span>`;
+  d.onclick=()=>selectMatch('left', a.id, d);
+  matchLeft.appendChild(d);
+});
+rightOrder.forEach(fid=>{
+  const f = FOODS[fid];
+  const d = document.createElement('div');
+  d.className='match-item'; d.dataset.id=fid;
+  d.innerHTML = `${f.emoji} <span>${f.label}</span>`;
+  d.onclick=()=>selectMatch('right', fid, d);
+  matchRight.appendChild(d);
+});
+let matchSelLeft = null, matchSelLeftEl=null;
+const matchedPairs = {};
+function selectMatch(side, id, el){
+  if(el.classList.contains('matched')) return;
+  if(side==='left'){
+    if(matchSelLeftEl) matchSelLeftEl.classList.remove('selected');
+    matchSelLeft = id; matchSelLeftEl = el; el.classList.add('selected');
+  } else {
+    if(!matchSelLeft) return;
+    const animal = animalById(matchSelLeft);
+    if(animal.food === id){
+      matchSelLeftEl.classList.remove('selected');
+      matchSelLeftEl.classList.add('matched');
+      el.classList.add('matched');
+      matchedPairs[matchSelLeft]=id;
+      drawMatchLine(matchSelLeftEl, el);
+      matchSelLeft=null; matchSelLeftEl=null;
+      if(Object.keys(matchedPairs).length === ANIMALS.length){
+        document.getElementById('fb2').textContent='🎉 All matched! Great job.';
+        document.getElementById('fb2').className='feedback good';
+        setStar(2,true);
+      }
+    } else {
+      el.style.borderColor = 'var(--coral)';
+      setTimeout(()=>{ el.style.borderColor=''; }, 400);
+      beep(false);
+    }
+  }
+}
+function drawMatchLine(elA, elB){
+  const svg = document.getElementById('matchSvg');
+  const wrap = document.querySelector('.match-wrap').getBoundingClientRect();
+  const a = elA.getBoundingClientRect(), b = elB.getBoundingClientRect();
+  const x1 = a.right - wrap.left, y1 = a.top + a.height/2 - wrap.top;
+  const x2 = b.left - wrap.left, y2 = b.top + b.height/2 - wrap.top;
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+  line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+  line.setAttribute('stroke','#52B788'); line.setAttribute('stroke-width','3');
+  line.setAttribute('stroke-linecap','round');
+  svg.appendChild(line);
+}
+function resetMatch(){
+  Object.keys(matchedPairs).forEach(k=>delete matchedPairs[k]);
+  document.getElementById('matchSvg').innerHTML='';
+  [...matchLeft.children, ...matchRight.children].forEach(el=>el.classList.remove('matched','selected'));
+  document.getElementById('fb2').textContent='';
+  setStar(2,false);
+}
+
+/* ================= SECTION 3: LIKES/DOESN'T ================= */
+const tickData = [
+  {id:'zebra', food:'sausages'},
+  {id:'monkey', food:'bananas'},
+  {id:'hippo', food:'bananas'},
+  {id:'parrot', food:'sandwiches'},
+  {id:'tiger', food:'carrots'},
+];
+const tickBody = document.getElementById('tickBody');
+tickData.forEach((row,i)=>{
+  const a = animalById(row.id); const f = FOODS[row.food];
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${a.emoji} ${a.name}</td><td>${f.emoji} ${f.label}</td>
+    <td><input type="checkbox" class="tt-check" data-row="${i}" data-val="likes" onchange="tickToggle(this)"></td>
+    <td><input type="checkbox" class="tt-check" data-row="${i}" data-val="doesnt" onchange="tickToggle(this)"></td>`;
+  tickBody.appendChild(tr);
+});
+function tickToggle(el){
+  const row = el.dataset.row;
+  document.querySelectorAll(`.tt-check[data-row="${row}"]`).forEach(c=>{ if(c!==el) c.checked=false; });
+}
+function checkTick(){
+  let correct=0;
+  tickData.forEach((row,i)=>{
+    const a = animalById(row.id);
+    const truth = a.food === row.food ? 'likes' : 'doesnt';
+    const checked = document.querySelector(`.tt-check[data-row="${i}"]:checked`);
+    if(checked && checked.dataset.val === truth) correct++;
+  });
+  const fb = document.getElementById('fb3');
+  if(correct === tickData.length){
+    fb.textContent='🎉 Yes! You know what zoo animals eat.'; fb.className='feedback good'; setStar(3,true);
+  } else {
+    fb.textContent=`You got ${correct} / ${tickData.length}. Try again!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 4: CHOOSE ================= */
+const chooseData = [
+  {id:'zebra', food:'sausages'},
+  {id:'hippo', food:'bananas'},
+  {id:'parrot', food:'sandwiches'},
+  {id:'tiger', food:'carrots'},
+];
+const chooseList = document.getElementById('chooseList');
+chooseData.forEach((row,i)=>{
+  const a = animalById(row.id); const f = FOODS[row.food];
+  const div = document.createElement('div');
+  div.className='choose-item';
+  div.innerHTML = `<span class="choose-q">${i+1}. The ${a.name.toLowerCase()} ___ ${f.emoji} ${f.label.toLowerCase()}.</span>
+    <div class="pill-group">
+      <button type="button" class="pill" data-row="${i}" data-val="likes" onclick="choosePick(this)">likes</button>
+      <button type="button" class="pill" data-row="${i}" data-val="doesnt" onclick="choosePick(this)">doesn't like</button>
+    </div>`;
+  chooseList.appendChild(div);
+});
+function choosePick(btn){
+  const row = btn.dataset.row;
+  document.querySelectorAll(`.pill[data-row="${row}"]`).forEach(p=>p.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function checkChoose(){
+  let correct=0;
+  chooseData.forEach((row,i)=>{
+    const a = animalById(row.id);
+    const truth = a.food === row.food ? 'likes' : 'doesnt';
+    const sel = document.querySelector(`.pill.sel[data-row="${i}"]`);
+    if(sel && sel.dataset.val === truth) correct++;
+  });
+  const fb = document.getElementById('fb4');
+  if(correct === chooseData.length){
+    fb.textContent='🎉 All correct! Great choices.'; fb.className='feedback good'; setStar(4,true);
+  } else {
+    fb.textContent=`You got ${correct} / ${chooseData.length}. Look at each animal again!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 5: ASK & ANSWER ================= */
+const askData = [
+  {id:'monkey', food:'bananas'},
+  {id:'parrot', food:'sandwiches'},
+  {id:'zebra', food:'carrots'},
+];
+const askList = document.getElementById('askList');
+askData.forEach((row,i)=>{
+  const a = animalById(row.id); const f = FOODS[row.food];
+  const div = document.createElement('div');
+  div.className='ask-item';
+  div.innerHTML = `<div class="ask-q">${i+1}. Does the ${a.name.toLowerCase()} like ${f.label.toLowerCase()}? ${a.emoji} ${f.emoji}</div>
+    <div class="ask-opts">
+      <label><input type="radio" name="ask${i}" value="yes"> Yes, it does.</label>
+      <label><input type="radio" name="ask${i}" value="no"> No, it doesn't.</label>
+    </div>`;
+  askList.appendChild(div);
+});
+function checkAsk(){
+  let correct=0;
+  askData.forEach((row,i)=>{
+    const a = animalById(row.id);
+    const truth = a.food === row.food ? 'yes' : 'no';
+    const sel = document.querySelector(`input[name="ask${i}"]:checked`);
+    if(sel && sel.value===truth) correct++;
+  });
+  const fb = document.getElementById('fb5');
+  if(correct === askData.length){
+    fb.textContent='🎉 Great answers!'; fb.className='feedback good'; setStar(5,true);
+  } else {
+    fb.textContent=`You got ${correct} / ${askData.length}. Try once more!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 6: TRUE/FALSE ================= */
+const tfData = [
+  {text:'Croc likes meat and fish.', truth:true},
+  {text:'Croc likes bananas.', truth:false},
+  {text:'Croc lives near the water.', truth:true},
+  {text:"Croc doesn't like fish.", truth:false},
+];
+const tfBody = document.getElementById('tfBody');
+tfData.forEach((row,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${row.text}</td>
+    <td class="tf-cell"><input type="radio" name="tf${i}" value="true"></td>
+    <td class="tf-cell"><input type="radio" name="tf${i}" value="false"></td>`;
+  tfBody.appendChild(tr);
+});
+function checkTF(){
+  let correct=0;
+  tfData.forEach((row,i)=>{
+    const sel = document.querySelector(`input[name="tf${i}"]:checked`);
+    if(sel && (sel.value==='true')===row.truth) correct++;
+  });
+  const fb = document.getElementById('fb6');
+  if(correct === tfData.length){
+    fb.textContent='🎉 You read carefully!'; fb.className='feedback good'; setStar(6,true);
+  } else {
+    fb.textContent=`You got ${correct} / ${tfData.length}. Read the story again!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 7: SENTENCE BUILDER ================= */
+const sentenceData = [
+  {words:['bananas','the monkey','likes'], target:'the monkey likes bananas'},
+  {words:['like','the parrot','sandwiches',"doesn't"], target:"the parrot doesn't like sandwiches"},
+  {words:['meat','the tiger','likes'], target:'the tiger likes meat'},
+];
+const sentenceList = document.getElementById('sentenceList');
+const sentenceState = sentenceData.map(()=>[]);
+sentenceData.forEach((row,i)=>{
+  const shuffled = [...row.words].sort(()=>Math.random()-0.5);
+  const wrap = document.createElement('div');
+  wrap.style.marginBottom='18px';
+  wrap.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">${i+1}.</div>
+    <div class="answer-strip" id="strip${i}"></div>
+    <div class="bank" id="bank${i}"></div>
+    <button type="button" class="reset-btn" onclick="resetSentence(${i})">Reset</button>`;
+  sentenceList.appendChild(wrap);
+  const bank = wrap.querySelector(`#bank${i}`);
+  shuffled.forEach(w=>{
+    const chip = document.createElement('button');
+    chip.type='button'; chip.className='chip'; chip.textContent=w;
+    chip.onclick=()=>{
+      chip.disabled=true;
+      sentenceState[i].push(w);
+      renderStrip(i);
+    };
+    bank.appendChild(chip);
+  });
+});
+function renderStrip(i){
+  const strip = document.getElementById('strip'+i);
+  strip.innerHTML='';
+  sentenceState[i].forEach(w=>{
+    const c = document.createElement('span'); c.className='chip'; c.textContent=w;
+    strip.appendChild(c);
+  });
+}
+function resetSentence(i){
+  sentenceState[i]=[];
+  renderStrip(i);
+  document.querySelectorAll(`#bank${i} .chip`).forEach(c=>c.disabled=false);
+}
+function checkSentences(){
+  let correct=0;
+  sentenceData.forEach((row,i)=>{
+    const built = sentenceState[i].join(' ').toLowerCase().replace(/\s+/g,' ').trim();
+    if(built === row.target) correct++;
+  });
+  const fb = document.getElementById('fb7');
+  if(correct === sentenceData.length){
+    fb.textContent='🎉 Perfect sentences!'; fb.className='feedback good'; setStar(7,true);
+  } else {
+    fb.textContent=`${correct} / ${sentenceData.length} correct. Try reordering!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 8: FIX THE MISTAKE ================= */
+const fixData = [
+  {wrong:'The tiger like carrots.', correct:"the tiger doesn't like carrots"},
+  {wrong:"The monkey don't like bananas.", correct:'the monkey likes bananas'},
+  {wrong:'The zebra likes peas.', correct:'the zebra likes carrots'},
+];
+const fixList = document.getElementById('fixList');
+fixData.forEach((row,i)=>{
+  const div = document.createElement('div');
+  div.className='fix-item';
+  div.innerHTML = `<div class="fix-wrong">${i+1}. ${row.wrong}</div>
+    <input type="text" class="fix-input" id="fix${i}" placeholder="Write the correct sentence...">
+    <br><button type="button" class="hint-btn" onclick="showHint(${i})">Show hint</button>
+    <div id="hint${i}" style="display:none;font-size:.8rem;color:#4C6E5D;margin-top:4px;">Hint: "${row.correct.charAt(0).toUpperCase()+row.correct.slice(1)}."</div>`;
+  fixList.appendChild(div);
+});
+function showHint(i){ document.getElementById('hint'+i).style.display='block'; }
+function normalize(s){ return s.toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ').trim(); }
+function checkFix(){
+  let correct=0;
+  fixData.forEach((row,i)=>{
+    const inp = document.getElementById('fix'+i);
+    const ok = normalize(inp.value) === normalize(row.correct);
+    inp.classList.toggle('correct', ok);
+    inp.classList.toggle('wrong', inp.value.trim()!=='' && !ok);
+    if(ok) correct++;
+  });
+  const fb = document.getElementById('fb8');
+  if(correct === fixData.length){
+    fb.textContent='🎉 All fixed! Nice grammar work.'; fb.className='feedback good'; setStar(8,true);
+  } else {
+    fb.textContent=`${correct} / ${fixData.length} correct. Use the hints if you're stuck!`; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 9: WRITING TABS ================= */
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function wordCount(str){ return (str.trim().match(/\S+/g)||[]).length; }
+document.getElementById('wCore').addEventListener('input', e=>{
+  document.getElementById('coreCount').textContent = wordCount(e.target.value)+' words';
+});
+document.getElementById('wChallenge').addEventListener('input', e=>{
+  document.getElementById('challengeCount').textContent = wordCount(e.target.value)+' words';
+});
+function checkWriting(){
+  const supportDone = ['w1','w2','w3','w4'].every(id=>document.getElementById(id).value.trim()!=='');
+  const coreWords = wordCount(document.getElementById('wCore').value);
+  const challengeWords = wordCount(document.getElementById('wChallenge').value);
+  const fb = document.getElementById('fb9');
+  if(supportDone || coreWords>=12 || challengeWords>=25){
+    fb.textContent='🎉 Great writing! Well done, zookeeper.'; fb.className='feedback good'; setStar(9,true);
+  } else {
+    fb.textContent='Write a little more before you check!'; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= SECTION 10: DRAW PAD ================= */
+const canvas = document.getElementById('drawPad');
+const ctx = canvas.getContext('2d');
+let drawing=false, currentColor='#153F30', hasDrawn=false;
+function fitCanvas(){
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * 2; canvas.height = rect.height * 2;
+  ctx.scale(2,2); ctx.lineCap='round'; ctx.lineWidth=4;
+}
+window.addEventListener('load', fitCanvas);
+window.addEventListener('resize', ()=>{ const img = canvas.toDataURL(); fitCanvas(); });
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  return {x:cx,y:cy};
+}
+function startDraw(e){ drawing=true; hasDrawn=true; const p=getPos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); }
+function moveDraw(e){ if(!drawing) return; e.preventDefault(); const p=getPos(e); ctx.strokeStyle=currentColor; ctx.lineTo(p.x,p.y); ctx.stroke(); }
+function endDraw(){ drawing=false; }
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+canvas.addEventListener('touchstart', startDraw);
+canvas.addEventListener('touchmove', moveDraw);
+canvas.addEventListener('touchend', endDraw);
+function setColor(el){
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active'); currentColor = el.dataset.color;
+}
+function clearCanvas(){ ctx.clearRect(0,0,canvas.width,canvas.height); hasDrawn=false; }
+function checkDraw(){
+  const linesDone = ['d1','d2','d3'].every(id=>document.getElementById(id).value.trim()!=='');
+  const fb = document.getElementById('fb10');
+  if(hasDrawn && linesDone){
+    fb.textContent='🎉 Beautiful zoo animal and great sentences!'; fb.className='feedback good'; setStar(10,true);
+  } else {
+    fb.textContent='Draw your animal and write all 3 sentences first!'; fb.className='feedback bad'; beep(false);
+  }
+}
+
+/* ================= WORD SEARCH ================= */
+const wsRows = [
+  ['Z','E','B','R','A','X','Q','W','L','M'],
+  ['M','O','N','K','E','Y','P','R','S','T'],
+  ['H','I','P','P','O','A','B','C','D','E'],
+  ['P','A','R','R','O','T','G','H','I','J'],
+  ['T','I','G','E','R','K','L','M','N','O'],
+  ['B','C','D','E','F','G','H','I','J','K'],
+];
+const wsWords = ['ZEBRA','MONKEY','HIPPO','PARROT','TIGER'];
+const wsGrid = document.getElementById('wsGrid');
+const wsWordsEl = document.getElementById('wsWords');
+wsWords.forEach(w=>{ const li=document.createElement('li'); li.id='wsw-'+w; li.textContent=w; wsWordsEl.appendChild(li); });
+let wsFirst = null;
+wsRows.forEach((row,r)=>{
+  row.forEach((letter,c)=>{
+    const cell = document.createElement('div');
+    cell.className='ws-cell'; cell.textContent=letter; cell.dataset.r=r; cell.dataset.c=c;
+    cell.onclick=()=>wsClick(cell,r,c);
+    wsGrid.appendChild(cell);
+  });
+});
+function wsClick(cell,r,c){
+  if(cell.classList.contains('found')) return;
+  if(!wsFirst){ wsFirst={cell,r,c}; cell.classList.add('sel'); return; }
+  if(wsFirst.r !== r){ wsFirst.cell.classList.remove('sel'); wsFirst=null; return; }
+  const c1 = Math.min(wsFirst.c, c), c2 = Math.max(wsFirst.c, c);
+  const straight = wsRows[r].slice(c1,c2+1).join('');
+  const reversed = straight.split('').reverse().join('');
+  const match = wsWords.find(w=> (w===straight || w===reversed) && !document.getElementById('wsw-'+w).classList.contains('found'));
+  wsFirst.cell.classList.remove('sel');
+  if(match){
+    for(let cc=c1; cc<=c2; cc++){
+      wsGrid.querySelector(`.ws-cell[data-r="${r}"][data-c="${cc}"]`).classList.add('found');
+    }
+    document.getElementById('wsw-'+match).classList.add('found');
+    beep(true);
+  } else {
+    beep(false);
+  }
+  wsFirst=null;
+}
+
+/* ================= SEND RESULTS ================= */
+function submitResults(){
+  const name = document.getElementById('studentName').value.trim();
+  const cls = document.getElementById('studentClass').value.trim();
+  const dateVal = document.getElementById('studentDate').value.trim() || new Date().toLocaleDateString();
+  const starsTotal = stars.filter(Boolean).length;
+  const fb = document.getElementById('fbSend');
+  if(!name){
+    fb.textContent = '✏️ Please write your name at the top first!';
+    fb.className = 'feedback bad';
+    beep(false);
+    return;
+  }
+  document.getElementById('gf_name').value = name;
+  document.getElementById('gf_class').value = cls;
+  document.getElementById('gf_stars').value = starsTotal + ' / 10';
+  document.getElementById('gf_date').value = dateVal;
+  document.getElementById('gform').submit();
+  fb.textContent = '✅ Sent! Your teacher will see your results: ' + starsTotal + ' / 10 stars.';
+  fb.className = 'feedback good';
+  beep(true);
+}
+
+/* ================= CERTIFICATE ================= */
+const certOverlay = document.getElementById('certOverlay');
+document.getElementById('openCertBtn').onclick = ()=>{
+  const name = document.getElementById('studentName').value.trim();
+  document.getElementById('certName').textContent = name || 'Future Zookeeper';
+  updateCertPreview();
+  certOverlay.classList.add('open');
+};
+function closeCert(){ certOverlay.classList.remove('open'); }
+certOverlay.addEventListener('click', e=>{ if(e.target===certOverlay) closeCert(); });
+</script>
+</body>
+</html>
